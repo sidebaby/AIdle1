@@ -1,0 +1,13 @@
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\bin\Debug\net8.0\CashEngine.deps.json
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\bin\Debug\net8.0\CashEngine.dll
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\bin\Debug\net8.0\CashEngine.pdb
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\bin\Debug\net8.0\CashEngine.xml
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\obj\Debug\net8.0\CashEngine.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\obj\Debug\net8.0\CashEngine.AssemblyInfoInputs.cache
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\obj\Debug\net8.0\CashEngine.AssemblyInfo.cs
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\obj\Debug\net8.0\CashEngine.csproj.CoreCompileInputs.cache
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\obj\Debug\net8.0\CashEngine.dll
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\obj\Debug\net8.0\refint\CashEngine.dll
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\obj\Debug\net8.0\CashEngine.xml
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\obj\Debug\net8.0\CashEngine.pdb
+C:\Users\oscar\Desktop\CashEngine\Assets\CashEngine\obj\Debug\net8.0\ref\CashEngine.dll

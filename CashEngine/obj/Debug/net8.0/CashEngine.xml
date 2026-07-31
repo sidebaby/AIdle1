@@ -1,0 +1,866 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CashEngine</name>
+    </assembly>
+    <members>
+        <member name="T:CashEngine.Ads.IAdReward">
+            <summary>
+            Describes a reward that can be granted after a rewarded ad is watched.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Ads.AdCurrencyReward">
+            <summary>
+            Grants wallet currency after a rewarded ad.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Ads.AdProgressionReward">
+            <summary>
+            Grants progression when a rewarded ad is watched.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Ads.RewardedAdOffer">
+            <summary>
+            A reusable rewarded-ad reward offer that can be serviced by the ad system.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Ads.RewardedAdManager">
+            <summary>
+            Manages rewarded-ad offers and exposes a simple completion flow.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Core.ModuleRegistration">
+            <summary>Describes whether a module failure may be skipped during bootstrap.</summary>
+        </member>
+        <member name="M:CashEngine.Core.ModuleRegistration.#ctor(CashEngine.Core.IModule,System.Boolean)">
+            <summary>Creates a module registration.</summary>
+        </member>
+        <member name="P:CashEngine.Core.ModuleRegistration.Module">
+            <summary>Gets the module to initialize.</summary>
+        </member>
+        <member name="P:CashEngine.Core.ModuleRegistration.IsRequired">
+            <summary>Gets whether initialization failure prevents application startup.</summary>
+        </member>
+        <member name="T:CashEngine.Core.ModuleInitializationResult">
+            <summary>Describes one module's startup outcome.</summary>
+        </member>
+        <member name="T:CashEngine.Core.BootstrapReport">
+            <summary>Provides an immutable profile and outcome report for the latest bootstrap attempt.</summary>
+        </member>
+        <member name="T:CashEngine.Core.IBootstrapConfigurationLoader">
+            <summary>Provides platform-specific bootstrap configuration without coupling Core to a storage mechanism.</summary>
+        </member>
+        <member name="M:CashEngine.Core.IBootstrapConfigurationLoader.LoadAsync(System.Threading.CancellationToken)">
+            <summary>Loads the configuration used for the current startup.</summary>
+        </member>
+        <member name="T:CashEngine.Core.BootstrapConfiguration">
+            <summary>Contains module enablement choices supplied by application configuration.</summary>
+        </member>
+        <member name="M:CashEngine.Core.BootstrapConfiguration.#ctor(System.Collections.Generic.IEnumerable{System.String})">
+            <summary>Creates configuration with the supplied disabled module names.</summary>
+        </member>
+        <member name="M:CashEngine.Core.BootstrapConfiguration.IsModuleEnabled(System.String)">
+            <summary>Gets whether a module is enabled for this startup.</summary>
+        </member>
+        <member name="T:CashEngine.Core.Bootstrap">
+            <summary>
+            Initializes and shuts down an application's modules in a deterministic order.
+            </summary>
+        </member>
+        <member name="P:CashEngine.Core.Bootstrap.Services">
+            <summary>Gets the registry shared by the bootstrapped modules.</summary>
+        </member>
+        <member name="P:CashEngine.Core.Bootstrap.IsInitialized">
+            <summary>Gets whether modules have been initialized and have not yet been shut down.</summary>
+        </member>
+        <member name="P:CashEngine.Core.Bootstrap.LastReport">
+            <summary>Gets the profiling report from the latest initialization attempt.</summary>
+        </member>
+        <member name="F:CashEngine.Core.Bootstrap.CoreVersion">
+            <summary>Gets the current Core compatibility version.</summary>
+        </member>
+        <member name="M:CashEngine.Core.Bootstrap.#ctor">
+            <summary>Initializes a bootstrap with an empty service registry.</summary>
+        </member>
+        <member name="M:CashEngine.Core.Bootstrap.#ctor(CashEngine.Core.ServiceRegistry)">
+            <summary>Initializes a bootstrap with an existing service registry.</summary>
+            <param name="services">The application service registry.</param>
+        </member>
+        <member name="M:CashEngine.Core.Bootstrap.Initialize(CashEngine.Core.IModule[])">
+            <summary>
+            Registers required Core services and initializes modules in the supplied order.
+            If initialization fails, already initialized modules are shut down in reverse order.
+            </summary>
+            <param name="modules">The modules to initialize.</param>
+        </member>
+        <member name="M:CashEngine.Core.Bootstrap.DiscoverModules(System.Reflection.Assembly[])">
+            <summary>Discovers parameterless module implementations in the supplied assemblies.</summary>
+        </member>
+        <member name="M:CashEngine.Core.Bootstrap.InitializeAsync(System.Collections.Generic.IEnumerable{CashEngine.Core.ModuleRegistration},System.Threading.CancellationToken)">
+            <summary>Initializes required and optional modules asynchronously in dependency order.</summary>
+        </member>
+        <member name="M:CashEngine.Core.Bootstrap.ShutdownAsync(System.Threading.CancellationToken)">
+            <summary>Shuts down initialized modules asynchronously in reverse dependency order.</summary>
+        </member>
+        <member name="M:CashEngine.Core.Bootstrap.Shutdown">
+            <summary>Shuts down initialized modules in reverse initialization order.</summary>
+        </member>
+        <member name="T:CashEngine.Core.EventDispatchMode">
+            <summary>Controls whether published events are dispatched immediately or queued for a later flush.</summary>
+        </member>
+        <member name="F:CashEngine.Core.EventDispatchMode.Immediate">
+            <summary>Dispatches events during the publish call.</summary>
+        </member>
+        <member name="F:CashEngine.Core.EventDispatchMode.Queued">
+            <summary>Queues events until <see cref="M:CashEngine.Core.EventBus.Flush"/> is called.</summary>
+        </member>
+        <member name="T:CashEngine.Core.EventExceptionPolicy">
+            <summary>Controls how normal event publication handles subscriber exceptions.</summary>
+        </member>
+        <member name="F:CashEngine.Core.EventExceptionPolicy.Propagate">
+            <summary>Stops dispatch and rethrows the first subscriber exception.</summary>
+        </member>
+        <member name="F:CashEngine.Core.EventExceptionPolicy.Continue">
+            <summary>Invokes remaining subscribers, then throws an aggregate exception.</summary>
+        </member>
+        <member name="F:CashEngine.Core.EventExceptionPolicy.Suppress">
+            <summary>Invokes remaining subscribers and records exceptions without throwing them.</summary>
+        </member>
+        <member name="T:CashEngine.Core.EventDispatchResult">
+            <summary>Provides diagnostic information about an event dispatch.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventDispatchResult.EventType">
+            <summary>Gets the published event type.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventDispatchResult.SubscriberCount">
+            <summary>Gets the number of live subscribers considered for dispatch.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventDispatchResult.InvokedCount">
+            <summary>Gets the number of subscribers invoked.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventDispatchResult.Exceptions">
+            <summary>Gets subscriber exceptions captured during dispatch.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventDispatchResult.Duration">
+            <summary>Gets the elapsed dispatch duration.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventDispatchResult.Succeeded">
+            <summary>Gets whether every invoked subscriber completed successfully.</summary>
+        </member>
+        <member name="T:CashEngine.Core.EventStatistics">
+            <summary>Contains cumulative, immutable dispatch statistics for an event type.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventStatistics.EventType">
+            <summary>Gets the event type these statistics describe.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventStatistics.PublishedCount">
+            <summary>Gets the number of publish requests.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventStatistics.QueuedCount">
+            <summary>Gets the number of events placed in the immediate queue.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventStatistics.DelayedCount">
+            <summary>Gets the number of events scheduled for delayed publishing.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventStatistics.DeliveredCount">
+            <summary>Gets the number of subscriber invocations.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventStatistics.FailureCount">
+            <summary>Gets the number of subscriber failures.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventStatistics.TotalDispatchDuration">
+            <summary>Gets total time spent dispatching this event type.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventStatistics.AverageDispatchDuration">
+            <summary>Gets average dispatch duration, or zero when no event was published.</summary>
+        </member>
+        <member name="T:CashEngine.Core.EventLogEntry">
+            <summary>Represents an optional diagnostic message emitted by <see cref="T:CashEngine.Core.EventBus"/>.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventLogEntry.Message">
+            <summary>Gets the diagnostic message.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventLogEntry.EventType">
+            <summary>Gets the related event type, when applicable.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventLogEntry.Exception">
+            <summary>Gets the related exception, when applicable.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventLogEntry.TimestampUtc">
+            <summary>Gets when the entry was created, in UTC.</summary>
+        </member>
+        <member name="T:CashEngine.Core.EventBus">
+            <summary>
+            Dispatches strongly typed events with deterministic priority ordering, optional queuing, delayed publishing, and diagnostics.
+            This class is intended to be used from the game's main thread.
+            </summary>
+        </member>
+        <member name="P:CashEngine.Core.EventBus.DispatchMode">
+            <summary>Gets or sets the default dispatch mode for <see cref="M:CashEngine.Core.EventBus.Publish``1(``0)"/>.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventBus.ExceptionPolicy">
+            <summary>Gets or sets the exception policy used by <see cref="M:CashEngine.Core.EventBus.Publish``1(``0)"/>.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventBus.DebugLogger">
+            <summary>Gets or sets an optional diagnostic sink. Exceptions from this sink are ignored.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventBus.IsPaused">
+            <summary>Gets whether event dispatch is paused.</summary>
+        </member>
+        <member name="P:CashEngine.Core.EventBus.TotalSubscriberCount">
+            <summary>Gets the total number of live subscribers across all event types.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.Subscribe``1(System.Action{``0})">
+            <summary>Subscribes a handler with normal priority.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.Subscribe``1(System.Action{``0},System.Int32)">
+            <summary>Subscribes a handler with an explicit priority. Higher priorities run first.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.SubscribeDisposable``1(System.Action{``0},System.Int32)">
+            <summary>Subscribes a handler and returns a disposable token that removes it.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.SubscribeOnce``1(System.Action{``0},System.Int32)">
+            <summary>Subscribes a handler that is removed after its first successful invocation.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.SubscribeWeak``1(System.Action{``0},System.Int32)">
+            <summary>
+            Subscribes without retaining the handler target. The subscription is removed automatically when the target is collected.
+            Static handlers are subscribed normally because they have no target to collect.
+            </summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.Unsubscribe``1(System.Action{``0})">
+            <summary>Removes a previously registered strong handler.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.Publish``1(``0)">
+            <summary>Publishes an event using the configured dispatch and exception policies.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.PublishSafely``1(``0)">
+            <summary>Publishes an event immediately while capturing all subscriber failures.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.PublishDelayed``1(``0,System.Single)">
+            <summary>Schedules an event using the EventBus virtual clock.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.AdvanceTime(System.Single)">
+            <summary>Advances the virtual clock and dispatches delayed events that have become due.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.Flush">
+            <summary>Flushes queued events in first-in, first-out order.</summary>
+            <returns>The number of events dispatched.</returns>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.Pause">
+            <summary>Pauses normal and delayed event dispatch. Events published while paused are queued.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.Resume(System.Boolean)">
+            <summary>Resumes dispatch and optionally flushes events accumulated while paused.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.HasSubscribers``1">
+            <summary>Gets whether an event type has one or more live subscribers.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.SubscriberCount``1">
+            <summary>Gets the number of live subscribers for an event type.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.Clear">
+            <summary>Removes all subscribers and pending events.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.Clear``1">
+            <summary>Removes all subscribers, queued events, and delayed events for an event type.</summary>
+        </member>
+        <member name="M:CashEngine.Core.EventBus.GetStatistics``1">
+            <summary>Gets immutable statistics for an event type.</summary>
+        </member>
+        <member name="T:CashEngine.Core.IEvent">
+            <summary>
+            Marks a value as an event that can be published through <see cref="T:CashEngine.Core.EventBus"/>.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Core.IModule">
+            <summary>
+            Defines a self-contained CashEngine module with an explicit lifecycle.
+            </summary>
+        </member>
+        <member name="P:CashEngine.Core.IModule.Name">
+            <summary>Gets the stable name used to identify this module during bootstrap.</summary>
+        </member>
+        <member name="M:CashEngine.Core.IModule.Initialize(CashEngine.Core.ServiceRegistry)">
+            <summary>Initializes the module with the application's service registry.</summary>
+            <param name="services">Services made available to the application.</param>
+        </member>
+        <member name="M:CashEngine.Core.IModule.Shutdown">
+            <summary>Releases resources acquired during initialization.</summary>
+        </member>
+        <member name="T:CashEngine.Core.IModuleDependencies">
+            <summary>Declares module types that must initialize before the implementing module.</summary>
+        </member>
+        <member name="P:CashEngine.Core.IModuleDependencies.Dependencies">
+            <summary>Gets the required module types.</summary>
+        </member>
+        <member name="T:CashEngine.Core.IAsyncModule">
+            <summary>Provides asynchronous lifecycle operations for modules that need them.</summary>
+        </member>
+        <member name="M:CashEngine.Core.IAsyncModule.InitializeAsync(CashEngine.Core.ServiceRegistry,System.Threading.CancellationToken)">
+            <summary>Initializes the module asynchronously.</summary>
+        </member>
+        <member name="M:CashEngine.Core.IAsyncModule.ShutdownAsync(System.Threading.CancellationToken)">
+            <summary>Shuts down the module asynchronously.</summary>
+        </member>
+        <member name="T:CashEngine.Core.IModuleVersion">
+            <summary>Declares the minimum compatible CashEngine Core version for a module.</summary>
+        </member>
+        <member name="P:CashEngine.Core.IModuleVersion.MinimumCoreVersion">
+            <summary>Gets the minimum compatible Core version.</summary>
+        </member>
+        <member name="T:CashEngine.Core.IService">
+            <summary>
+            Marks a service that can be registered in a <see cref="T:CashEngine.Core.ServiceRegistry"/>.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Core.ServiceRegistry">
+            <summary>
+            Stores explicitly registered application services for one CashEngine application instance.
+            </summary>
+        </member>
+        <member name="M:CashEngine.Core.ServiceRegistry.Register``1(``0)">
+            <summary>Registers a service under its declared service type.</summary>
+            <typeparam name="TService">The type through which callers resolve the service.</typeparam>
+            <param name="service">The service instance to register.</param>
+            <exception cref="T:System.InvalidOperationException">Thrown when that service type is already registered.</exception>
+        </member>
+        <member name="M:CashEngine.Core.ServiceRegistry.Replace``1(``0)">
+            <summary>Replaces an existing service, or registers it if no service of that type exists.</summary>
+            <typeparam name="TService">The type through which callers resolve the service.</typeparam>
+            <param name="service">The replacement service instance.</param>
+        </member>
+        <member name="M:CashEngine.Core.ServiceRegistry.TryGet``1(``0@)">
+            <summary>Attempts to retrieve a registered service.</summary>
+            <typeparam name="TService">The service type.</typeparam>
+            <param name="service">The registered service when found; otherwise <c>null</c>.</param>
+            <returns><c>true</c> when a service is registered for <typeparamref name="TService"/>.</returns>
+        </member>
+        <member name="M:CashEngine.Core.ServiceRegistry.Get``1">
+            <summary>Retrieves a registered service.</summary>
+            <typeparam name="TService">The service type.</typeparam>
+            <exception cref="T:System.InvalidOperationException">Thrown when no service is registered for the requested type.</exception>
+        </member>
+        <member name="M:CashEngine.Core.ServiceRegistry.Unregister``1">
+            <summary>Removes a registered service.</summary>
+            <typeparam name="TService">The service type to remove.</typeparam>
+            <returns><c>true</c> when a service was removed.</returns>
+        </member>
+        <member name="T:CashEngine.Core.TickContext">
+            <summary>Provides immutable context for one tick callback.</summary>
+        </member>
+        <member name="T:CashEngine.Core.TickPhaseStatistics">
+            <summary>Contains immutable profiling data for one tick phase.</summary>
+        </member>
+        <member name="T:CashEngine.Core.TickManager">
+            <summary>Delivers prioritized, phase-aware ticks and exposes timing metrics for the host game loop.</summary>
+        </member>
+        <member name="M:CashEngine.Core.TickManager.Subscribe(System.Action{System.Single},System.Int32,System.String)">
+            <summary>Subscribes a variable-phase handler using the delta-only callback shape.</summary>
+        </member>
+        <member name="M:CashEngine.Core.TickManager.Subscribe(CashEngine.Core.TickPhase,System.Action{CashEngine.Core.TickContext},System.Int32,System.String)">
+            <summary>Subscribes a phase-aware handler. Higher priorities run first.</summary>
+        </member>
+        <member name="M:CashEngine.Core.TickManager.Tick(System.Single)">
+            <summary>Runs early, variable, and late phases for one variable-rate frame.</summary>
+        </member>
+        <member name="M:CashEngine.Core.TickManager.FixedTick(System.Single)">
+            <summary>Runs one fixed-rate tick.</summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.AchievementContext">
+            <summary>
+            Context available to achievement evaluation and reward application.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.IAchievementObjective">
+            <summary>
+            Describes how an achievement is evaluated.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.WalletIncomeAchievementObjective">
+            <summary>
+            Achievement objective based on accumulated wallet income.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ProgressionAchievementObjective">
+            <summary>
+            Achievement objective based on progression levels.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.IAchievementReward">
+            <summary>
+            Describes a reward granted when an achievement is unlocked.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.AchievementCurrencyReward">
+            <summary>
+            Gives a wallet reward for unlocking an achievement.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.AchievementProgressionReward">
+            <summary>
+            Gives progression reward for unlocking an achievement.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.AchievementDefinition">
+            <summary>
+            Describes a reusable achievement definition.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.AchievementProgress">
+            <summary>
+            Runtime progress for one achievement.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.AchievementState">
+            <summary>
+            Serializable snapshot for achievement runtime state.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.AchievementProgressSnapshot">
+            <summary>
+            Serializable progress data for a single achievement.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.AchievementManager">
+            <summary>
+            Evaluates achievements and applies rewards when milestones are reached.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.CosmeticDefinition">
+            <summary>
+            Defines a cosmetic item that can be unlocked through progression and optional currency spending.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.CosmeticState">
+            <summary>
+            Serializable state for cosmetic unlocks.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.CosmeticUnlockSnapshot">
+            <summary>
+            Serializable unlock data for one cosmetic item.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.CosmeticManager">
+            <summary>
+            Manages cosmetics and their unlock conditions.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.DailyRewardContext">
+            <summary>
+            Context required to grant a daily reward.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.DailyRewardDefinition">
+            <summary>
+            Describes one daily reward definition that can be claimed once per day.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.DailyRewardState">
+            <summary>
+            Serializable state for one daily reward schedule.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.DailyRewardClaimSnapshot">
+            <summary>
+            Serializable claim information for a daily reward schedule.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.DailyRewardManager">
+            <summary>
+            Manages daily reward claims, streaks and reward application.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.GameplayModule">
+            <summary>
+            Bootstraps the reusable gameplay systems as a single module.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.GameplaySnapshot">
+            <summary>
+            Represents a serializable gameplay snapshot for save integration.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ManagerContext">
+            <summary>
+            Context used to purchase a manager upgrade.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ManagerDefinition">
+            <summary>
+            Describes a manager that can unlock and boost a production generator.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ManagerState">
+            <summary>
+            Serializable state for purchased managers.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ManagerManager">
+            <summary>
+            Purchases managers and applies production boosts.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.MissionContext">
+            <summary>
+            Context data available to mission evaluation and reward application.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.IMissionObjective">
+            <summary>
+            Describes how a mission measures progress against a target.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.CurrencyEarnedObjective">
+            <summary>
+            A mission objective that tracks cumulative wallet income.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ProgressionObjective">
+            <summary>
+            A mission objective that tracks progression level growth for a named key.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.IMissionReward">
+            <summary>
+            A reward applied when a mission is completed.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.CurrencyReward">
+            <summary>
+            Rewards a mission by adding currency to the wallet.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ProgressionReward">
+            <summary>
+            Rewards a mission by increasing progression for a named key.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.MissionDefinition">
+            <summary>
+            Describes one reusable mission that can be registered and evaluated by a mission manager.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.MissionProgress">
+            <summary>
+            Tracks runtime progress for a single mission.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.MissionState">
+            <summary>
+            A serializable snapshot of mission progress for save integration.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.MissionProgressSnapshot">
+            <summary>
+            Serializable progress data for a mission.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.MissionManager">
+            <summary>
+            Manages mission definitions, runtime progress, rewards and save state.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.PrestigeContext">
+            <summary>
+            Context required to perform a prestige reset.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.PrestigeDefinition">
+            <summary>
+            Describes a prestige reset definition.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.PrestigeState">
+            <summary>
+            Serializable persistence state for prestige progression.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.PrestigeManager">
+            <summary>
+            Applies prestige resets and permanent progression rewards.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ProductionGenerator">
+            <summary>
+            Represents one idle production generator that creates income over time.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ProductionManager">
+            <summary>
+            Manages a collection of production generators and simulates idle earnings.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ProgressionState">
+            <summary>
+            Stores reusable progression values such as levels and unlock progress for gameplay systems.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ShopContext">
+            <summary>
+            Context used when processing a shop purchase.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.IShopEffect">
+            <summary>
+            Describes a gameplay effect that can be applied by a shop item.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ShopProductionMultiplierEffect">
+            <summary>
+            Applies a production multiplier to a generator.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ShopProgressionRewardEffect">
+            <summary>
+            Applies a progression reward effect.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ShopItemDefinition">
+            <summary>
+            Describes one shop item that can be purchased.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ShopState">
+            <summary>
+            Serializable purchase state for the shop system.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ShopPurchaseSnapshot">
+            <summary>
+            Serializable purchase info for one shop item.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ShopManager">
+            <summary>
+            Manages shop purchases and applies their effects.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.IUnlockRequirement">
+            <summary>
+            Represents a requirement that must be satisfied before an unlock becomes available.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.RequiredLevelRequirement">
+            <summary>
+            Requires a progression level for a named key.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.UnlockDefinition">
+            <summary>
+            Describes a feature unlock that can be granted once its requirements are met.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.UnlockManager">
+            <summary>
+            Evaluates unlock definitions against progression state.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.IUpgradeEffect">
+            <summary>
+            Describes a gameplay effect that can be applied by an upgrade.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.ProductionMultiplierEffect">
+            <summary>
+            Applies a multiplier to a named generator.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.UpgradeDefinition">
+            <summary>
+            Describes one upgrade purchase that can modify gameplay systems.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Gameplay.UpgradeManager">
+            <summary>
+            Purchases upgrades and applies their effects to gameplay systems.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Save.ISaveStore">
+            <summary>
+            Defines a lightweight persistence contract for game profiles and state snapshots.
+            </summary>
+        </member>
+        <member name="M:CashEngine.Save.ISaveStore.Save``1(System.String,``0)">
+            <summary>Saves a state snapshot for the supplied profile identifier.</summary>
+        </member>
+        <member name="M:CashEngine.Save.ISaveStore.Load``1(System.String)">
+            <summary>Loads the state snapshot for the supplied profile identifier.</summary>
+        </member>
+        <member name="M:CashEngine.Save.ISaveStore.HasProfile(System.String)">
+            <summary>Determines whether a profile already has stored data.</summary>
+        </member>
+        <member name="M:CashEngine.Save.ISaveStore.Delete(System.String)">
+            <summary>Deletes any stored data for the supplied profile identifier.</summary>
+        </member>
+        <member name="T:CashEngine.Save.JsonObjectConverter">
+            <summary>
+            Preserves object dictionaries with strongly typed values during JSON round-trips.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Save.JsonSaveStore">
+            <summary>
+            Persists simple game state snapshots as JSON files for one or more profiles.
+            </summary>
+        </member>
+        <member name="T:CashEngine.Wallet.Currency">
+            <summary>
+            Represents a currency used by a <see cref="T:CashEngine.Wallet.Wallet"/>.
+            </summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Currency.Id">
+            <summary>Gets the stable, case-insensitive currency identifier.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Currency.DisplayName">
+            <summary>Gets the player-facing currency name.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Currency.Symbol">
+            <summary>Gets the optional display symbol.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Currency.Precision">
+            <summary>Gets the number of fractional digits supported by this currency.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Currency.#ctor(System.String,System.String,System.String,System.Int32)">
+            <summary>Initializes a currency definition.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Currency.Equals(CashEngine.Wallet.Currency)">
+            <inheritdoc />
+        </member>
+        <member name="M:CashEngine.Wallet.Currency.Equals(System.Object)">
+            <inheritdoc />
+        </member>
+        <member name="M:CashEngine.Wallet.Currency.GetHashCode">
+            <inheritdoc />
+        </member>
+        <member name="M:CashEngine.Wallet.Currency.ToString">
+            <inheritdoc />
+        </member>
+        <member name="M:CashEngine.Wallet.Currency.op_Equality(CashEngine.Wallet.Currency,CashEngine.Wallet.Currency)">
+            <summary>Compares two currencies by identifier.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Currency.op_Inequality(CashEngine.Wallet.Currency,CashEngine.Wallet.Currency)">
+            <summary>Compares two currencies by identifier.</summary>
+        </member>
+        <member name="F:CashEngine.Wallet.Currency.Coins">
+            <summary>Gets the default soft currency.</summary>
+        </member>
+        <member name="F:CashEngine.Wallet.Currency.Gems">
+            <summary>Gets the default premium currency.</summary>
+        </member>
+        <member name="T:CashEngine.Wallet.Transaction">
+            <summary>
+            An immutable record of one completed wallet mutation.
+            </summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Transaction.Id">
+            <summary>Gets the unique transaction identifier.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Transaction.TimestampUtc">
+            <summary>Gets when the transaction was created, in UTC.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Transaction.Currency">
+            <summary>Gets the currency affected by this transaction.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Transaction.Amount">
+            <summary>Gets the positive, currency-normalized amount moved.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Transaction.BalanceAfter">
+            <summary>Gets the wallet balance after this transaction.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Transaction.Reason">
+            <summary>Gets the gameplay reason for this transaction.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Transaction.Type">
+            <summary>Gets whether funds were added or removed.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Transaction.Metadata">
+            <summary>Gets optional caller-defined context, such as an item id.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Transaction.IsIncome">
+            <summary>Gets whether this transaction added funds.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Transaction.IsExpense">
+            <summary>Gets whether this transaction removed funds.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Transaction.ToString">
+            <inheritdoc />
+        </member>
+        <member name="T:CashEngine.Wallet.TransactionType">
+            <summary>Describes the direction of a wallet transaction.</summary>
+        </member>
+        <member name="F:CashEngine.Wallet.TransactionType.Income">
+            <summary>Funds entered the wallet.</summary>
+        </member>
+        <member name="F:CashEngine.Wallet.TransactionType.Expense">
+            <summary>Funds left the wallet.</summary>
+        </member>
+        <member name="T:CashEngine.Wallet.Wallet">
+            <summary>
+            Owns the balance and recent ledger for one game currency.
+            Every successful balance mutation creates exactly one <see cref="T:CashEngine.Wallet.Transaction"/>.
+            </summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Wallet.Currency">
+            <summary>Gets the currency managed by this wallet.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Wallet.Balance">
+            <summary>Gets the current, currency-normalized balance.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Wallet.History">
+            <summary>Gets the most recent transactions, oldest first.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Wallet.TransactionCount">
+            <summary>Gets the number of transactions currently retained in <see cref="P:CashEngine.Wallet.Wallet.History"/>.</summary>
+        </member>
+        <member name="P:CashEngine.Wallet.Wallet.HistoryCapacity">
+            <summary>Gets the configured number of recent transactions retained.</summary>
+        </member>
+        <member name="E:CashEngine.Wallet.Wallet.TransactionAdded">
+            <summary>Raised after a successful transaction is recorded.</summary>
+        </member>
+        <member name="E:CashEngine.Wallet.Wallet.BalanceChanged">
+            <summary>Raised after a successful mutation changes the balance.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Wallet.#ctor(CashEngine.Wallet.Currency,System.Decimal,System.Int32)">
+            <summary>Initializes an empty wallet.</summary>
+            <param name="currency">The currency the wallet manages.</param>
+            <param name="initialBalance">The starting balance. It does not create a transaction.</param>
+            <param name="historyCapacity">The number of most-recent transactions to retain.</param>
+        </member>
+        <member name="M:CashEngine.Wallet.Wallet.CanSpend(System.Decimal)">
+            <summary>Determines whether a positive amount can be spent without making the balance negative.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Wallet.Add(System.Decimal,System.String,System.String)">
+            <summary>Adds funds and records an income transaction.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Wallet.TrySpend(System.Decimal,System.String,CashEngine.Wallet.Transaction@,System.String)">
+            <summary>Attempts to spend funds and returns <c>false</c> when the wallet has insufficient balance.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Wallet.Spend(System.Decimal,System.String,System.String)">
+            <summary>Spends funds and records an expense transaction.</summary>
+            <exception cref="T:System.InvalidOperationException">Thrown when the wallet has insufficient balance.</exception>
+        </member>
+        <member name="M:CashEngine.Wallet.Wallet.ClearHistory">
+            <summary>Removes retained transaction records without changing the balance or lifetime totals.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Wallet.TotalIncome">
+            <summary>Gets the total income represented by the retained history.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Wallet.TotalExpense">
+            <summary>Gets the total expense represented by the retained history.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Wallet.LifetimeIncome">
+            <summary>Gets all income earned since construction or the last reset.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Wallet.LifetimeExpense">
+            <summary>Gets all expense spent since construction or the last reset.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Wallet.LastTransaction">
+            <summary>Gets the most recent transaction, or <c>null</c> if no transaction is retained.</summary>
+        </member>
+        <member name="M:CashEngine.Wallet.Wallet.Reset">
+            <summary>Returns the wallet to its empty initial state without raising gameplay events.</summary>
+        </member>
+    </members>
+</doc>
